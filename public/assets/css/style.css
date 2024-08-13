@@ -1,0 +1,53 @@
+.select2-container--bootstrap-5 .select2-selection--single {
+    border-radius: 0.5rem;
+}
+
+.select2-container--bootstrap-5 .select2-selection {
+    font-size: 0.875rem;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option {
+    font-size: 0.875rem;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-search .select2-search__field {
+    font-size: 0.875rem;
+}
+
+.select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered {
+    display: inline-flex;
+}
+
+.select2-container--bootstrap-5 .select2-selection--multiple .select2-search {
+    display: inline;
+}
+
+.select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+    margin-bottom: 0px;
+    font-size: 0.875rem;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected=true]:not(.select2-results__option--highlighted) {
+    background-color: #5e72e4;
+}
+
+.use-bootstrap-tag button {
+    margin-bottom: 0px;
+}
+
+.use-bootstrap-tag .input-wrapper input[type="text"]::placeholder {
+    color: #a1a1a1!important;
+}
+
+.ql-container {
+    height: inherit!important;
+    margin-bottom: 25px;
+}
+
+.ql-container .ql-editor {
+    min-height: 300px;
+}
+
+.ql-editor.ql-blank::before {
+    font-style: normal;
+}

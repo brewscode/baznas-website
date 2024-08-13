@@ -1,0 +1,126 @@
+<?php
+
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\Post\CategoryController;
+use App\Http\Controllers\Admin\Post\PostController;
+use App\Http\Controllers\Admin\User\PermissionController;
+use App\Http\Controllers\Admin\User\RoleController;
+use App\Http\Controllers\Admin\User\UserController;
+use App\Http\Controllers\Api\CategoryController as ApiCategoryController;
+use App\Http\Controllers\Api\TagController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PageController as FrontEndPageController;
+use App\Http\Controllers\PostController as FrontEndPostController;
+use Illuminate\Support\Facades\Route;
+
+/*
+List routing dashboard admin
+Middleware: auth, isAdmin
+*/
+Route::get('/', [HomeController::class, 'index'])->name('web.home');
+Route::get('/{slug}', [FrontEndPageController::class, 'show'])->name('page.show');
+Route::get('/berita/{slug}', [FrontEndPostController::class, 'show'])->name('post.show');
+
+/*
+List routing authentication
+Middleware: guest
+*/
+Route::middleware(['guest'])->group(function () {
+    Route::get('/zup3r4dm/login', [LoginController::class, 'index'])->name('auth.login.view');
+    Route::post('/zup3r4dm/login', [LoginController::class, 'login'])->name('auth.login.submit');
+
+});
+
+/*
+List routing dashboard admin
+Middleware: auth, isAdmin
+*/
+Route::prefix('zup3r4dm')->middleware(['auth'])->group(function () {
+    // Routing untuk logout
+    Route::post('/logout', [LogoutController::class, 'logout'])->name('auth.logout.submit');
+    // Routing untuk menampilkan halaman utama dashboard admin
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.dashboard.view');
+    // Routing untuk manajemen pengguna
+    Route::prefix('manajemen-pengguna')->group(function () {
+        // Routing untuk data pengguna
+        Route::prefix('pengguna')->group(function () {
+            Route::get('/', [UserController::class, 'index'])->name('admin.user.view');
+            Route::get('/create', [UserController::class, 'create'])->name('admin.user.create');
+            Route::post('/store', [UserController::class, 'store'])->name('admin.user.store');
+            Route::get('/{id}/edit', [UserController::class, 'edit'])->name('admin.user.edit');
+            Route::put('/{id}/update', [UserController::class, 'update'])->name('admin.user.update');
+            Route::delete('/{id}/destroy', [UserController::class, 'destroy'])->name('admin.user.destroy');
+        });
+        // Routing untuk data role
+        Route::prefix('role')->group(function () {
+            Route::get('/', [RoleController::class, 'index'])->name('admin.role.view');
+            Route::get('/create', [RoleController::class, 'create'])->name('admin.role.create');
+            Route::post('/store', [RoleController::class, 'store'])->name('admin.role.store');
+            Route::get('/{id}/edit', [RoleController::class, 'edit'])->name('admin.role.edit');
+            Route::put('/{id}/update', [RoleController::class, 'update'])->name('admin.role.update');
+            Route::delete('/{id}/destroy', [RoleController::class, 'destroy'])->name('admin.role.destroy');
+        });
+        // Routing untuk data permission
+        Route::prefix('permission')->group(function () {
+            Route::get('/', [PermissionController::class, 'index'])->name('admin.permission.view');
+            Route::get('/create', [PermissionController::class, 'create'])->name('admin.permission.create');
+            Route::get('/store', [PermissionController::class, 'store'])->name('admin.permission.store');
+            Route::get('/{id}/edit', [PermissionController::class, 'edit'])->name('admin.permission.edit');
+            Route::get('/{id}/update', [PermissionController::class, 'update'])->name('admin.permission.update');
+            Route::get('/{id}/destroy', [PermissionController::class, 'destroy'])->name('admin.permission.destroy');
+        });
+    });
+
+    // Routing untuk data kategori post
+    Route::prefix('kategori-artikel')->group(function () {
+        Route::get('/', [CategoryController::class, 'index'])->name('admin.category.view');
+        Route::get('/create', [CategoryController::class, 'create'])->name('admin.category.create');
+        Route::post('/store', [CategoryController::class, 'store'])->name('admin.category.store');
+        Route::get('/{id}/edit', [CategoryController::class, 'edit'])->name('admin.category.edit');
+        Route::put('/{id}/update', [CategoryController::class, 'update'])->name('admin.category.update');
+        Route::delete('/{id}/destroy', [CategoryController::class, 'destroy'])->name('admin.category.destroy');
+    });
+
+    // Routing untuk data post
+    Route::prefix('artikel')->group(function () {
+        Route::get('/', [PostController::class, 'index'])->name('admin.post.view');
+        Route::get('/create', [PostController::class, 'create'])->name('admin.post.create');
+        Route::post('/store', [PostController::class, 'store'])->name('admin.post.store');
+        Route::get('/{id}/edit', [PostController::class, 'edit'])->name('admin.post.edit');
+        Route::put('/{id}/update', [PostController::class, 'update'])->name('admin.post.update');
+        Route::delete('/{id}/destroy', [PostController::class, 'destroy'])->name('admin.post.destroy');
+        Route::delete('/{id}/thumbnail', [PostController::class, 'deleteThumbnail'])->name('admin.post.delete_thumbnail');
+    });
+
+    // Routing untuk data page
+    Route::prefix('halaman')->group(function () {
+        Route::get('/', [PageController::class, 'index'])->name('admin.page.view');
+        Route::get('/create', [PageController::class, 'create'])->name('admin.page.create');
+        Route::post('/store', [PageController::class, 'store'])->name('admin.page.store');
+        Route::get('/{id}/edit', [PageController::class, 'edit'])->name('admin.page.edit');
+        Route::put('/{id}/update', [PageController::class, 'update'])->name('admin.page.update');
+        Route::delete('/{id}/destroy', [PageController::class, 'destroy'])->name('admin.page.destroy');
+        Route::delete('/{id}/thumbnail', [PageController::class, 'deleteThumbnail'])->name('admin.page.delete_thumbnail');
+    });
+
+    // Routing untuk data page
+    Route::prefix('menu')->group(function () {
+        Route::get('/', [MenuController::class, 'index'])->name('admin.menu.view');
+        Route::get('/create', [MenuController::class, 'create'])->name('admin.menu.create');
+        Route::post('/store', [MenuController::class, 'store'])->name('admin.menu.store');
+        Route::get('/{id}/edit', [MenuController::class, 'edit'])->name('admin.menu.edit');
+        Route::put('/{id}/update', [MenuController::class, 'update'])->name('admin.menu.update');
+        Route::delete('/{id}/destroy', [MenuController::class, 'destroy'])->name('admin.menu.destroy');
+    });
+
+    // Routing untuk ajax
+    Route::prefix('api')->group(function () {
+        Route::get('/categories', [ApiCategoryController::class, 'index'])->name('api.category.index');
+        Route::get('/tags', [TagController::class, 'index'])->name('api.tag.index');
+        Route::post('/posts', [PostController::class, 'generateSlug'])->name('api.post.generate_slug');
+    });
+});

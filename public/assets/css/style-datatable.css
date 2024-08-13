@@ -1,0 +1,67 @@
+.dt-length {
+    display: flex;
+    align-items: center;
+}
+.dt-length select {
+    width:75px!important;
+}
+.dt-info {
+    font-size: 0.75rem;
+}
+
+table.dataTable th,
+table.dataTable td {
+    font-size: 0.875rem;
+}
+
+.dataTables_length select.form-select {
+    width: 75px!important;
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+div.dt-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 15px;
+}
+
+div.dt-buttons .btn {
+    border-radius: 0.5rem!important;
+    flex: none;
+}
+
+.dataTables_info {
+    font-size: 0.875rem;
+}
+
+table.dataTable>tbody>tr.selected {
+    background-color: #5e72e4;
+}
+
+table.dataTable>tbody>tr.selected:hover {
+    background-color: #5e72e4;
+}
+
+table.dataTable>tbody>tr.selected>* {
+    color: #fff;
+    box-shadow: none;
+}
+
+table.dataTable.table-hover>tbody>tr.selected:hover>*,
+table.dataTable.table-striped>tbody>tr:nth-of-type(2n+1).selected>* {
+    box-shadow: none;
+}
+
+table.dataTable>tbody>tr.selected a {
+    color: #fff;
+}
+
+.page-item.active .page-link {
+    color: #fff;
+}
+
+#table-datatable td .btn{
+    margin-bottom: 0;
+}
