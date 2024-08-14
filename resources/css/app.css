@@ -7,6 +7,15 @@
 
     [x-cloak] { display: none !important; }
 
+    #section-content ol li {
+      list-style: style;
+      margin-left: 1rem;
+    }
+
+    #section-content ol li {
+      list-style: style;
+    }
+
     .hide-scrollbar::-webkit-scrollbar {
         display: none;
     }

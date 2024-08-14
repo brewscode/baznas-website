@@ -97,7 +97,7 @@ class PageController extends Controller
             if ($fileName) {
                 $this->deleteExistsImage($fileName);
             }
-            return back()->with('error', 'Gagal menambah data halaman');
+            return back()->with('error', 'Gagal menambah data halaman' .$e->getMessage());
         }
     }
 

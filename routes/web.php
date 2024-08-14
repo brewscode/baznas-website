@@ -18,14 +18,6 @@ use App\Http\Controllers\PostController as FrontEndPostController;
 use Illuminate\Support\Facades\Route;
 
 /*
-List routing dashboard admin
-Middleware: auth, isAdmin
-*/
-Route::get('/', [HomeController::class, 'index'])->name('web.home');
-Route::get('/{slug}', [FrontEndPageController::class, 'show'])->name('page.show');
-Route::get('/berita/{slug}', [FrontEndPostController::class, 'show'])->name('post.show');
-
-/*
 List routing authentication
 Middleware: guest
 */
@@ -124,3 +116,11 @@ Route::prefix('zup3r4dm')->middleware(['auth'])->group(function () {
         Route::post('/posts', [PostController::class, 'generateSlug'])->name('api.post.generate_slug');
     });
 });
+
+/*
+List routing dashboard admin
+Middleware: auth, isAdmin
+*/
+Route::get('/', [HomeController::class, 'index'])->name('web.home');
+Route::get('/{slug}', [FrontEndPageController::class, 'show'])->name('page.show');
+Route::get('/berita/{slug}', [FrontEndPostController::class, 'show'])->name('post.show');

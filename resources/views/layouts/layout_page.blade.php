@@ -18,7 +18,6 @@
         <div id="navbar-wrapper" class="w-full
             h-full
             relative
-            bg-white
 			">
             <div class="container mx-auto">
 

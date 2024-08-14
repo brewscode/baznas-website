@@ -51,3 +51,7 @@
 .ql-editor.ql-blank::before {
     font-style: normal;
 }
+
+.note-editor.note-airframe .note-editing-area, .note-editor.note-frame .note-editing-area ol li {
+    list-style: style;
+}

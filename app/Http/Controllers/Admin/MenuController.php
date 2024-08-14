@@ -106,7 +106,7 @@ class MenuController extends Controller
         DB::beginTransaction();
         try {
             $menu = MenuItem::findOrFail($id);
-            if (!$menu->parent_id) {
+            if (!$menu->parent_id && $request->parent_id !== $menu->parent_id) {
                 return to_route('admin.menu.view')->with('error', 'Menu ini mempunyai sub menu, silakan ubah submenu ke menu lain dahulu!');
             }
             $order = 0;
