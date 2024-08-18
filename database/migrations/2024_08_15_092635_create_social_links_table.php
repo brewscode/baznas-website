@@ -11,13 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('post_views', function (Blueprint $table) {
+        Schema::create('social_links', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('post_id');
-            $table->integer('counter')->nullable()->default(0);
+            $table->string('title', 50);
+            $table->string('url')->nullable();
+            $table->string('icon')->nullable();
             $table->timestamps();
-
-            $table->foreign('post_id')->references('id')->on('posts')->cascadeOnDelete();
         });
     }
 
@@ -26,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('post_views');
+        Schema::dropIfExists('social_links');
     }
 };

@@ -18,10 +18,10 @@
                         @foreach ($menus as $item)
                         @if (count($item->children) == 0)
                         <li>
-                            <a class="text-white hover:text-kuningbaznas1 transition-all duration-150" href="{{ $item->url }}">{{ $item->label }}</a>
+                            <a class="text-white font-medium hover:text-kuningbaznas1 transition-all duration-150" href="{{ $item->url }}">{{ $item->label }}</a>
                         </li>
                         @else
-                        <li x-data="{ isActive: false }" x-on:click="isActive = !isActive" class="relative flex items-center gap-2 text-white hover:text-kuningbaznas1 transition-all duration-150 cursor-pointer">
+                        <li x-data="{ isActive: false }" x-on:click="isActive = !isActive" class="relative flex items-center gap-2 text-white font-medium hover:text-kuningbaznas1 transition-all duration-150 cursor-pointer">
                             <span>{{ $item->label }}</span>
                             <i class="fas fa-chevron-down"></i>
 

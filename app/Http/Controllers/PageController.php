@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\View;
 
 class PageController extends Controller
 {
-    // Show a page by slug
+    // Menampilkan halaman berdasarkan slug
     public function show($slug = 'home')
     {
         $page = Post::select('*')
@@ -16,6 +16,6 @@ class PageController extends Controller
         ->where('slug', $slug)
         ->firstOrFail();
 
-        return View::make('view_page')->with('page', $page);
+        return view('view_page', compact('page'));
     }
 }

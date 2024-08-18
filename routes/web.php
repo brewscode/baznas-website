@@ -1,20 +1,27 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\BankListController;
+use App\Http\Controllers\Admin\GalleryPhotoController;
+use App\Http\Controllers\Admin\LandingPageSettingController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\Post\CategoryController;
 use App\Http\Controllers\Admin\Post\PostController;
+use App\Http\Controllers\Admin\SocialLinkController;
 use App\Http\Controllers\Admin\User\PermissionController;
 use App\Http\Controllers\Admin\User\RoleController;
 use App\Http\Controllers\Admin\User\UserController;
+use App\Http\Controllers\Admin\Zakat\ZakatTypeController;
 use App\Http\Controllers\Api\CategoryController as ApiCategoryController;
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\CalculatorZakatController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController as FrontEndPageController;
 use App\Http\Controllers\PostController as FrontEndPostController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -99,7 +106,18 @@ Route::prefix('zup3r4dm')->middleware(['auth'])->group(function () {
         Route::delete('/{id}/thumbnail', [PageController::class, 'deleteThumbnail'])->name('admin.page.delete_thumbnail');
     });
 
-    // Routing untuk data page
+    // Routing untuk data gallery
+    Route::prefix('album')->group(function () {
+        Route::get('/', [GalleryPhotoController::class, 'index'])->name('admin.album.view');
+        Route::get('/create', [GalleryPhotoController::class, 'create'])->name('admin.album.create');
+        Route::post('/store', [GalleryPhotoController::class, 'store'])->name('admin.album.store');
+        Route::get('/{id}/edit', [GalleryPhotoController::class, 'edit'])->name('admin.album.edit');
+        Route::put('/{id}/update', [GalleryPhotoController::class, 'update'])->name('admin.album.update');
+        Route::delete('/{id}/destroy', [GalleryPhotoController::class, 'destroy'])->name('admin.album.destroy');
+        Route::delete('/{id}/image', [GalleryPhotoController::class, 'deleteImage'])->name('admin.album.delete_image');
+    });
+
+    // Routing untuk data menu
     Route::prefix('menu')->group(function () {
         Route::get('/', [MenuController::class, 'index'])->name('admin.menu.view');
         Route::get('/create', [MenuController::class, 'create'])->name('admin.menu.create');
@@ -107,6 +125,49 @@ Route::prefix('zup3r4dm')->middleware(['auth'])->group(function () {
         Route::get('/{id}/edit', [MenuController::class, 'edit'])->name('admin.menu.edit');
         Route::put('/{id}/update', [MenuController::class, 'update'])->name('admin.menu.update');
         Route::delete('/{id}/destroy', [MenuController::class, 'destroy'])->name('admin.menu.destroy');
+    });
+
+    // Routing untuk data jenis zakat
+    Route::prefix('jenis-zakat')->group(function () {
+        Route::get('/', [ZakatTypeController::class, 'index'])->name('admin.zakat_type.view');
+        Route::get('/create', [ZakatTypeController::class, 'create'])->name('admin.zakat_type.create');
+        Route::post('/store', [ZakatTypeController::class, 'store'])->name('admin.zakat_type.store');
+        Route::get('/{id}/edit', [ZakatTypeController::class, 'edit'])->name('admin.zakat_type.edit');
+        Route::put('/{id}/update', [ZakatTypeController::class, 'update'])->name('admin.zakat_type.update');
+        Route::delete('/{id}/destroy', [ZakatTypeController::class, 'destroy'])->name('admin.zakat_type.destroy');
+    });
+
+    // Routing untuk data list bank
+    Route::prefix('list-bank')->group(function () {
+        Route::get('/', [BankListController::class, 'index'])->name('admin.bank_list.view');
+        Route::get('/create', [BankListController::class, 'create'])->name('admin.bank_list.create');
+        Route::post('/store', [BankListController::class, 'store'])->name('admin.bank_list.store');
+        Route::get('/{id}/edit', [BankListController::class, 'edit'])->name('admin.bank_list.edit');
+        Route::put('/{id}/update', [BankListController::class, 'update'])->name('admin.bank_list.update');
+        Route::delete('/{id}/destroy', [BankListController::class, 'destroy'])->name('admin.bank_list.destroy');
+    });
+
+    // Routing untuk data list bank
+    Route::prefix('report')->group(function () {
+        Route::get('/', [ReportController::class, 'index'])->name('admin.report.view');
+        Route::get('/create', [ReportController::class, 'create'])->name('admin.report.create');
+        Route::post('/store', [ReportController::class, 'store'])->name('admin.report.store');
+        Route::get('/{id}/edit', [ReportController::class, 'edit'])->name('admin.report.edit');
+        Route::put('/{id}/update', [ReportController::class, 'update'])->name('admin.report.update');
+        Route::delete('/{id}/destroy', [ReportController::class, 'destroy'])->name('admin.report.destroy');
+    });
+
+    // Routing untuk data setting landing page
+    Route::prefix('landingpage')->group(function () {
+        Route::get('/setting', [LandingPageSettingController::class, 'edit'])->name('admin.landingpage.edit');
+        Route::post('/store', [LandingPageSettingController::class, 'store'])->name('admin.landingpage.store');
+    });
+
+    // Routing untuk data setting social link
+    Route::prefix('social-link')->group(function () {
+        Route::get('/setting', [SocialLinkController::class, 'edit'])->name('admin.sociallink.edit');
+        Route::post('/store', [SocialLinkController::class, 'store'])->name('admin.sociallink.store');
+        Route::delete('/{id}/destroy', [SocialLinkController::class, 'destroy'])->name('admin.sociallink.destroy');
     });
 
     // Routing untuk ajax
@@ -118,9 +179,11 @@ Route::prefix('zup3r4dm')->middleware(['auth'])->group(function () {
 });
 
 /*
-List routing dashboard admin
-Middleware: auth, isAdmin
+List routing Public
+Middleware: guest
 */
 Route::get('/', [HomeController::class, 'index'])->name('web.home');
+Route::get('/kalkulator-zakat', [CalculatorZakatController::class, 'index'])->name('calculator.index');
+Route::get('/berita', [FrontEndPostController::class, 'index'])->name('post.index');
 Route::get('/{slug}', [FrontEndPageController::class, 'show'])->name('page.show');
 Route::get('/berita/{slug}', [FrontEndPostController::class, 'show'])->name('post.show');

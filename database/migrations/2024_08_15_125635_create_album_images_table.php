@@ -11,12 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('visitor_statistics', function (Blueprint $table) {
+        Schema::create('album_images', function (Blueprint $table) {
             $table->id();
-            $table->dateTime('visit_date');
-            $table->string('browser_type', 100)->nullable();
-            $table->string('ip_address', 20)->nullable();
+            $table->foreignId('album_id');
+            $table->string('image');
             $table->timestamps();
+            
+            $table->foreign('album_id')->references('id')->on('albums')->cascadeOnDelete()->cascadeOnUpdate();
         });
     }
 
@@ -25,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('visitor_statistics');
+        Schema::dropIfExists('album_images');
     }
 };

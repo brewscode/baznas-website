@@ -11,10 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('visitor_summaries', function (Blueprint $table) {
+        Schema::create('bank_lists', function (Blueprint $table) {
             $table->id();
-            $table->date('periode');
-            $table->integer('total');
+            $table->string('name')->index();
+            $table->string('code', 10);
+            $table->string('account_number', 50);
+            $table->string('account_name', 50);
+            $table->string('image');
             $table->timestamps();
         });
     }
@@ -24,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('visitor_summaries');
+        Schema::dropIfExists('bank_lists');
     }
 };

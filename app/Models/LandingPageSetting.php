@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class LandingPageSetting extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'setting_name',
+        'setting_value',
+    ];
 }

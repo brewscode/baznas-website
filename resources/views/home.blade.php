@@ -1,5 +1,29 @@
 @extends('layouts.layout_landing')
 
+@push('styles')
+<style>
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    width: 100vw;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox-container {
+    height: calc(100vh - 100px);
+    width: calc(100vw - 100px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+</style>
+@endpush
+
 @section('content')
 <div id="section-hero" class="w-full
             h-full
@@ -31,17 +55,15 @@
     <!-- Top Navbar -->
 
     <div class="px-4 sm:px-6 lg:px-8">
-      <h1 class="text-4xl md:text-5xl lg:text-6xl text-white font-semibold mt-32 md:mt-36 lg:mt-40">
-        Berbagi Bahagia,<br>
-        Ukir Senyum Mereka
+      <h1 class="text-4xl md:text-5xl lg:text-6xl text-white font-semibold mt-32 md:mt-36 lg:mt-40 w-full lg:w-[50%] xl:w-[40%]">
+        {{ $dataConfig->hero_title ?? '' }}
       </h1>
 
       <p class="w-full lg:w-1/2 text-xl lg:text-2xl text-white font-normal mt-8">
-        Mari tunaikan zakat Anda melalui Baznas Kabupaten Lampung Utara.
-        InshaAllah berkah dunia dan akhirat.
+        {{ $dataConfig->hero_description ?? '' }}
       </p>
 
-      <a href="#" class="inline-block text-hitambaznas bg-kuningbaznas1 hover:bg-kuningbaznas2 focus:ring-4 focus:ring-kuningbaznas2 font-medium rounded-lg text-base lg:text-lg px-8 py-2.5 mt-6 md:mt-8 lg:mt-10 shadow-lg transition-all duration-150">Bayar Zakat Sekarang</a>
+      <a href="#" class="inline-block text-hitambaznas bg-kuningbaznas1 hover:bg-kuningbaznas2 focus:ring-4 focus:ring-kuningbaznas2 font-medium rounded-lg text-base lg:text-lg px-8 py-2.5 mt-6 md:mt-8 lg:mt-10 shadow-lg transition-all duration-150">{{ $dataConfig->hero_cta_button_label ?? '' }}</a>
     </div>
   </div>
 
@@ -239,12 +261,14 @@
         @foreach ($topNews as $item)
         <div class="w-72 flex flex-col flex-none items-center bg-white border border-gray-100 box-border rounded-xl shadow-xl transition-all duration-300">
           <div class="flex items-center justify-center w-full h-1/2 rounded-t-xl bg-gray-200 overflow-hidden">
-            <img src="{{ asset('assets/img/hero-section-img-2.jpg') }}" alt="icon-calculator" width="100%" height="100%" class="object-cover object-center h-full w-full" draggable="false">
+            <img src="{{ asset('storage/images/thumbnail/' . $item->thumbnail) }}" alt="Artikel {{ $item->title }}" width="100%" height="100%" class="object-cover object-center h-full w-full" draggable="false">
           </div>
           <div class="w-full flex flex-col px-2.5 mt-2.5">
-            <h5 class="text-sm lg:text-base text-hitambaznas font-semibold">{{ \Illuminate\Support\Str::limit($item->title, 65, $end='...') }}</h5>
+            <a href="{{ route('post.show', $item->slug) }}">
+              <h5 class="text-sm lg:text-base text-hitambaznas hover:text-hijaubaznas font-semibold transition-all duration-300">{{ \Illuminate\Support\Str::limit($item->title, 65, $end='...') }}</h5>
+            </a>
             <div class="text-xs lg:text-sm text-hitambaznas font-light mt-2">
-            {!! \Illuminate\Support\Str::limit(strip_tags($item->body), 120, $end='...') !!}
+              {!! \Illuminate\Support\Str::limit(strip_tags($item->body), 120, $end='...') !!}
             </div>
           </div>
         </div>
@@ -258,6 +282,14 @@
 </div>
 <!-- Section Berita -->
 
+<div class="lightbox" x-data="{lightboxOpen: false, imgSrc: ''}" x-show="lightboxOpen" x-transition
+  @lightbox.window="lightboxOpen = true; imgSrc = $event.detail; console.log($event.detail)">
+  <div class="lightbox-container relative">
+    <button x-on:click="lightboxOpen = false" class="absolute top-0 right-0 text-white bg-black/25 rounded-full h-8 w-8 flex items-center justify-center"><i class="fas fa-times"></i></button>
+    <img :src="imgSrc" @click.away="lightboxOpen = false" class="w-full" style="height:inherit; object-fit: cover">
+  </div>
+</div>
+<!-- Lightbox -->
 
 <div x-data="{ visible: false }" x-intersect="visible = true" id="section-galeri" class="w-full
             h-full
@@ -270,7 +302,25 @@
 			">
   <div class="container mx-auto">
 
-    <div class="w-full flex flex-col items-center mx-auto px-4 sm:px-6 lg:px-8 py-20 pb-24 lg:py-28 lg:pb-32 duration-1000 transition-all transform" :class="visible ? 'opacity-100' : 'opacity-0'">
+    <div x-data="{ 
+            albumId: '', 
+            listAlbumImages: [],
+            filteredAlbumImages: [],
+            init() {
+              this.listAlbumImages = JSON.parse('{{ json_encode($topGalleryImages) }}');
+              this.filteredAlbumImages = this.listAlbumImages;
+            },
+            filterImage(categoryAlbum) {
+              if (categoryAlbum) {
+                this.filteredAlbumImages = this.listAlbumImages.filter((item) => {
+                  return item.album_id == categoryAlbum;
+                })
+              } else {
+                this.filteredAlbumImages = this.listAlbumImages
+              }
+            }
+    }"
+      class="w-full flex flex-col items-center mx-auto px-4 sm:px-6 lg:px-8 py-20 pb-24 lg:py-28 lg:pb-32 duration-1000 transition-all transform" :class="visible ? 'opacity-100' : 'opacity-0'">
       <div class="w-3/4 lg:w-1/2 mx-auto">
         <h3 class="w-full mx-auto flex items-center text-center overflow-hidden before:h-[4px] after:h-[4px] after:bg-hijaubaznas 
              after:inline-block after:relative after:align-middle after:w-full
@@ -281,34 +331,19 @@
       </div>
 
       <div class="w-full h-full flex flex-row justify-center flex-wrap gap-4 mt-4 px-20 lg:px-36">
-        <a href="#" class="text-sm lg:text-base text-hitambaznas font-semibold text-center hover:text-hijaubaznas hover:underline transition-all duration-150">All</a>
-        <a href="#" class="text-sm lg:text-base text-hitambaznas font-semibold text-center hover:text-hijaubaznas hover:underline transition-all duration-150">Qurban</a>
-        <a href="#" class="text-sm lg:text-base text-hitambaznas font-semibold text-center hover:text-hijaubaznas hover:underline transition-all duration-150">Distribusi Zakat</a>
-        <a href="#" class="text-sm lg:text-base text-hitambaznas font-semibold text-center hover:text-hijaubaznas hover:underline transition-all duration-150">Peduli Baznas</a>
+        <div x-on:click="filterImage('')" class="text-sm lg:text-base text-hitambaznas font-semibold text-center hover:text-hijaubaznas hover:underline transition-all duration-150 cursor-pointer" :class="albumId == '' && '!text-hijaubaznas underline'">All</div>
+        @foreach ($topGalleries as $item)
+        <div x-on:click="filterImage('{{ $item->id }}')" class="text-sm lg:text-base text-hitambaznas font-semibold text-center hover:text-hijaubaznas hover:underline transition-all duration-150 cursor-pointer" :class="albumId == '{{ $item->id }}' && '!text-hijaubaznas underline'">{{ $item->name }}</div>
+        @endforeach
       </div>
 
       <div class="w-full h-full grid-cols-1 md:grid grid-cols-2 lg:grid-cols-4 gap-4 space-y-4 md:space-y-0 mt-14 pb-10 overflow-hidden">
-        <div class="w-full h-80 rounded-xl shadow-lg group transition-all duration-300 overflow-hidden">
-          <img src="{{ asset('assets/img/hero-section-img-1.jpg') }}" alt="icon-calculator" width="100%" height="100%" class="object-cover object-center h-full w-full group-hover:scale-125 transition-all duration-1000" draggable="false">
-        </div>
-        <!-- Item -->
-        <div class="w-full h-80 rounded-xl shadow-lg group transition-all duration-300 overflow-hidden">
-          <img src="{{ asset('assets/img/hero-section-img-2.jpg') }}" alt="icon-calculator" width="100%" height="100%" class="object-cover object-center h-full w-full group-hover:scale-125 transition-all duration-1000" draggable="false">
-        </div>
-        <!-- Item -->
-        <div class="w-full h-80 rounded-xl shadow-lg group transition-all duration-300 overflow-hidden">
-          <img src="{{ asset('assets/img/hero-section-img-3.jpg') }}" alt="icon-calculator" width="100%" height="100%" class="object-cover object-center h-full w-full group-hover:scale-125 transition-all duration-1000" draggable="false">
-        </div>
-        <!-- Item -->
-        <div class="w-full h-80 rounded-xl shadow-lg group transition-all duration-300 overflow-hidden">
-          <img src="{{ asset('assets/img/hero-section-img-4.jpg') }}" alt="icon-calculator" width="100%" height="100%" class="object-cover object-center h-full w-full group-hover:scale-125 transition-all duration-1000" draggable="false">
-        </div>
-        <!-- Item -->
-        <div class="w-full h-80 rounded-xl shadow-lg group transition-all duration-300 overflow-hidden">
-          <img src="{{ asset('assets/img/hero-section-img-5.jpg') }}" alt="icon-calculator" width="100%" height="100%" class="object-cover object-center h-full w-full group-hover:scale-125 transition-all duration-1000" draggable="false">
-        </div>
-        <!-- Item -->
-
+        <template x-for="itemImage in filteredAlbumImages">
+          <div class="w-full h-80 rounded-xl shadow-lg group transition-all duration-300 overflow-hidden" x-on:click="$dispatch('lightbox', itemImage.image)">
+            <img :src="itemImage.image" alt="icon-calculator" width="100%" height="100%" class="object-cover object-center h-full w-full group-hover:scale-125 transition-all duration-1000" draggable="false">
+          </div>
+          <!-- Item -->
+        </template>
       </div>
 
       <a href="#" class="text-sm lg:text-base bg-hijaubaznas text-white px-10 py-2.5 rounded-lg font-semibold mt-6 text-center hover:bg-kuningbaznas1 transition-all duration-500 shadow-lg">Lihat Lainnya</a>

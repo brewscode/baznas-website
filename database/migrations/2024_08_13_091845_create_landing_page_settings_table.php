@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('landing_page_settings', function (Blueprint $table) {
             $table->id();
+            $table->string('setting_name', 100)->unique();
+            $table->string('setting_value')->nullable();
             $table->timestamps();
         });
     }

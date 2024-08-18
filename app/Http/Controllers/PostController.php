@@ -8,16 +8,31 @@ use Illuminate\Support\Facades\View;
 
 class PostController extends Controller
 {
-    // Show a post by slug
+    // Menampilkan semua berita
+    public function index()
+    {
+        $posts = Post::with([
+            'author',
+            'categories',
+            'tags'
+        ])
+            ->select('*')
+            ->where('post_type', 'post')
+            ->get();
+
+        return view('view_post_list', compact('posts'));
+    }
+
+    // Menampilkan berita berdasarkan slug
     public function show($slug = 'home')
     {
         $post = Post::select('*')
-        ->where('post_type', 'post')
-        ->where('slug', $slug)
-        ->firstOrFail();
+            ->where('post_type', 'post')
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         $post->load(['author', 'categories', 'tags']);
 
-        return View::make('view_post')->with('post', $post);
+        return view('view_post', compact('post'));
     }
 }

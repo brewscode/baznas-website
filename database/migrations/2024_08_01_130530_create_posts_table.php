@@ -19,7 +19,6 @@ return new class extends Migration
             $table->string('meta_title');
             $table->string('slug')->unique();
             $table->string('thumbnail', 255)->nullable();
-            $table->string('summary');
             $table->text('body');
             $table->boolean('is_active')->nullable()->default(false);
             $table->timestamps();

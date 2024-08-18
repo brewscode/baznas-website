@@ -46,26 +46,22 @@
                 <h5 class="text-base lg:text-lg text-white font-semibold">Hubungi Kami</h5>
                 <div class="flex gap-4 text-white">
                     <i class="fas fa-map-marker-alt"></i>
-                    <p class="text-white font-normal text-xs lg:text-sm">Jl. Soekarno Hatta Kel No.75A, Tj. Harapan Kec. Kotabumi Selatan Kabupaten Lampung Utara</p>
+                    <p class="text-white font-normal text-xs lg:text-sm">{{ $dataConfig->office_address ?? '' }}</p>
                 </div>
                 <div class="flex gap-4 text-white">
                     <i class="fas fa-envelope"></i>
-                    <p class="text-white font-normal text-xs lg:text-sm">baznaskab.lampungutara@baznas.go.id</p>
+                    <p class="text-white font-normal text-xs lg:text-sm">{{ $dataConfig->office_email ?? '' }}</p>
                 </div>
                 <div class="flex gap-4 text-white">
                     <i class="fas fa-phone"></i>
-                    <p class="text-white font-normal text-xs lg:text-sm">0822-8080-8049</p>
+                    <p class="text-white font-normal text-xs lg:text-sm">{{ $dataConfig->office_phone ?? '' }}</p>
                 </div>
                 <div class="flex gap-4">
-                    <a href="#" class="inline-block text-blue-500 font-normal text-lg lg:text-xl transition-all duration-500">
-                        <i class="fab fa-facebook"></i>
+                    @foreach ($dataSocial as $item)
+                    <a href="{{ $item->url }}" title="{{ $item->title }}" class="inline-block {{ strtolower($item->title) == 'facebook' ? 'text-blue-500' : ( strtolower($item->title) == 'instagram' ? 'text-pink-500' : ( strtolower($item->title) == 'whatsapp' ? 'text-green-500' : 'text-kuningbaznas1' ) ) }} font-normal text-lg lg:text-xl transition-all duration-500">
+                        <i class="{{ $item->icon }}"></i>
                     </a>
-                    <a href="#" class="inline-block text-pink-500 font-normal text-lg lg:text-xl transition-all duration-500">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="#" class="inline-block text-green-500 font-normal text-lg lg:text-xl transition-all duration-500">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
+                    @endforeach
                 </div>
 
             </div>
