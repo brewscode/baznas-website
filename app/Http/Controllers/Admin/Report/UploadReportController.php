@@ -10,8 +10,6 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Drivers\Gd\Driver;
-use Intervention\Image\ImageManager;
 use Yajra\DataTables\Facades\DataTables;
 
 class UploadReportController extends Controller
@@ -78,7 +76,7 @@ class UploadReportController extends Controller
             if ($fileName) {
                 $this->deleteExistsFile($fileName, self::PATH_UPLOAD);
             }
-            return back()->with('error', 'Gagal menambah data laporan' . $e->getMessage());
+            return back()->with('error', 'Gagal menambah data laporan');
         }
     }
 

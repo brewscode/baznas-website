@@ -13,11 +13,13 @@ use App\Http\Controllers\Admin\SocialLinkController;
 use App\Http\Controllers\Admin\User\PermissionController;
 use App\Http\Controllers\Admin\User\RoleController;
 use App\Http\Controllers\Admin\User\UserController;
+use App\Http\Controllers\Admin\Zakat\ZakatPaymentController;
 use App\Http\Controllers\Admin\Zakat\ZakatTypeController;
 use App\Http\Controllers\Api\CategoryController as ApiCategoryController;
 use App\Http\Controllers\Api\TagController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\BayarZakatController;
 use App\Http\Controllers\CalculatorZakatController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController as FrontEndPageController;
@@ -148,6 +150,15 @@ Route::prefix('zup3r4dm')->middleware(['auth'])->group(function () {
         Route::delete('/{id}/destroy', [BankListController::class, 'destroy'])->name('admin.bank_list.destroy');
     });
 
+    // Routing untuk konfirmasi pembayaran zakat
+    Route::prefix('pembayaran-zakat')->group(function () {
+        Route::get('/', [ZakatPaymentController::class, 'index'])->name('admin.zakat_payment.view');
+        Route::get('/{id}/edit', [ZakatPaymentController::class, 'edit'])->name('admin.zakat_payment.edit');
+        Route::put('/{id}/confirm', [ZakatPaymentController::class, 'confirm'])->name('admin.zakat_payment.confirm');
+        Route::put('/{id}/cancel', [ZakatPaymentController::class, 'cancel'])->name('admin.zakat_payment.cancel');
+        Route::delete('/{id}/destroy', [ZakatPaymentController::class, 'destroy'])->name('admin.zakat_payment.destroy');
+    });
+
     // Routing untuk upload laporan
     Route::prefix('report')->group(function () {
         Route::get('/', [UploadReportController::class, 'index'])->name('admin.report.view');
@@ -186,6 +197,8 @@ Middleware: guest
 Route::get('/', [HomeController::class, 'index'])->name('web.home');
 Route::get('/kalkulator-zakat', [CalculatorZakatController::class, 'index'])->name('calculator.index');
 Route::get('/laporan', [ReportController::class, 'index'])->name('report.index');
+Route::get('/bayar-zakat', [BayarZakatController::class, 'index'])->name('zakat_payment.index');
+Route::post('/bayar-zakat', [BayarZakatController::class, 'store'])->name('zakat_payment.store');
 Route::get('/berita', [FrontEndPostController::class, 'index'])->name('post.index');
 Route::get('/berita/kategori/{categorySlug}', [FrontEndPostController::class, 'showByCategory'])->name('post.show_category');
 Route::get('/{slug}', [FrontEndPageController::class, 'show'])->name('page.show');

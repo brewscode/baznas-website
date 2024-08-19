@@ -43,7 +43,7 @@ class ReportStoreRequest extends FormRequest
             'date.required' => 'Tanggal wajib diisi',
             'date.date' => 'Format tanggal salah',
             'file.required' => 'Dokumen wajib diisi',
-            'file.file' => 'Dokumen harus berupa file file',
+            'file.file' => 'Dokumen harus berupa file',
             'file.mimes' => 'Format dokumen berupa pdf',
             'file.max' => 'Dokumen maksimal 2mb',
         ];

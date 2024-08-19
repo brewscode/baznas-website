@@ -132,7 +132,7 @@
                             </a>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link " href="{{ route('admin.zakat_type.view') }}">
+                            <a class="nav-link " href="{{ route('admin.zakat_payment.view') }}">
                                 <span class="sidenav-mini-icon"> P </span>
                                 <span class="sidenav-normal"> Pembayaran Zakat </span>
                             </a>

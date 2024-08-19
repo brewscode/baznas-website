@@ -39,7 +39,7 @@
                                     {{ $item->name }}
                                 </th>
                                 <td class="px-6 py-4">
-                                    {{ $item->type }}
+                                    {{ \App\Models\Report::types()[$item->type] }}
                                 </td>
                                 <td class="px-6 py-4">
                                     {{ $item->date }}
