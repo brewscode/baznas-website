@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Models\BankList;
 use App\Models\LandingPageSetting;
 use App\Models\MenuItem;
 use App\Models\SocialLink;
@@ -18,8 +17,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         if ($this->app->environment('local')) {
-            $this->app->register(\Laravel\Telescope\TelescopeServiceProvider::class);
-            $this->app->register(TelescopeServiceProvider::class);
+            //
         }
     }
 
