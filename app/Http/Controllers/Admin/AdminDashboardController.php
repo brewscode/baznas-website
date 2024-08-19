@@ -42,6 +42,8 @@ class AdminDashboardController extends Controller
                 CAST(DATE_FORMAT(created_at, '%m') AS UNSIGNED)");
 
         $period = now()->subMonths(11)->monthsUntil(now());
+        $startPeriod = $period->startDate;
+        $endPeriod = $period->endDate;
         $dataPeriod = [];
         $dataZakatPerPeriod = [];
 
@@ -54,6 +56,6 @@ class AdminDashboardController extends Controller
             $dataZakatPerPeriod[] = $zakat ? $zakat->amount : 0;
         }
 
-        return view('dashboard_admin.dashboard', compact('countPost', 'totalVisitor', 'todayVisitor', 'totalZakat', 'postPopularAllTime', 'dataPeriod', 'dataZakatPerPeriod'));
+        return view('dashboard_admin.dashboard', compact('countPost', 'totalVisitor', 'todayVisitor', 'totalZakat', 'postPopularAllTime', 'dataPeriod', 'dataZakatPerPeriod', 'startPeriod', 'endPeriod'));
     }
 }
