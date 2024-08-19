@@ -57,13 +57,13 @@ class HomeController extends Controller
 
                             SELECT id, album_id, image
                             FROM cte
-                            WHERE rn <= 8;");
+                            WHERE rn <= 8
+                            LIMIT 8;");
 
         $topGalleryImages = collect($topGalleryImages)->map(function($item) {
             $item->image = asset('storage/images/gallery') . '/' . $item->image;
             return $item;
         });
-        // dd($topGalleryImages);
 
         return view('home', compact('dataConfig', 'topNews', 'topGalleries', 'topGalleryImages'));
     }

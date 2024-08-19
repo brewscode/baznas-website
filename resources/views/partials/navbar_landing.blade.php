@@ -13,7 +13,7 @@
             </div>
 
             <div class="md:flex md:items-center md:gap-12">
-                <nav aria-label="Global" class="hidden md:block">
+                <nav aria-label="Global" class="hidden lg:block">
                     <ul class="flex items-center gap-6 text-sm lg:text-base">
                         @foreach ($menus as $item)
                         @if (count($item->children) == 0)
@@ -52,7 +52,7 @@
                 </nav>
 
                 <div class="flex items-center gap-4">
-                    <div x-data="{ isActive: false }" class="block md:hidden">
+                    <div x-data="{ isActive: false }" class="block lg:hidden">
                         <button x-on:click="isActive = !isActive" class="rounded bg-gray-100 p-2 text-hitambaznas transition hover:text-hitambaznas">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

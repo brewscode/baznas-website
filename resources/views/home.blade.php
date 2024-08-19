@@ -28,6 +28,7 @@
 <div id="section-hero" class="w-full
             h-full
             min-h-screen
+            pb-24
             relative
             overflow-hidden
             block
@@ -70,7 +71,7 @@
 </div>
 <!-- Section Hero -->
 
-<div x-data="{ visible: false }" x-intersect="visible = true" id="section-layanan" class="w-full
+<div x-cloak x-data="{ visible: false }" x-intersect="visible = true" id="section-layanan" class="w-full
             h-full
             relative
             overflow-hidden
@@ -104,29 +105,29 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 px-20 mt-14">
         <div class="w-auto mx-auto hover:scale-125 transition duration-500">
           <div class="w-32 h-32 mx-auto flex items-center justify-center rounded-full bg-kuningbaznas1 shadow-lg">
-            <img src="{{ asset('assets/img/icon-calculator.svg') }}" alt="icon-calculator" width="auto" height="60px" class="h-16 w-auto">
+            <img src="{{ asset('assets/img/icon-calculator.svg') }}" alt="icon-calculator" width="100%" height="100%" class="h-16 w-auto">
           </div>
-          <h5 class="mx-auto whitespace-pre-line text-xl lg:text-2xl text-hitambaznas text-center font-semibold mt-4">Kalkulator
+          <p class="mx-auto whitespace-pre-line text-xl lg:text-2xl text-hitambaznas text-center font-semibold mt-4">Kalkulator
             Zakat
-          </h5>
+          </p>
         </div>
         <!-- Item Kalkultor -->
         <div class="w-auto mx-auto hover:scale-125 transition duration-500">
           <div class="w-32 h-32 mx-auto flex items-center justify-center rounded-full bg-kuningbaznas1 shadow-lg">
-            <img src="{{ asset('assets/img/icon-payment.svg') }}" alt="icon-payment" width="auto" height="60px" class="h-16 w-auto">
+            <img src="{{ asset('assets/img/icon-payment.svg') }}" alt="icon-payment" width="100%" height="100%" class="h-16 w-auto">
           </div>
-          <h5 class="mx-auto whitespace-pre-line text-xl lg:text-2xl text-hitambaznas text-center font-semibold mt-4">Bayar
+          <p class="mx-auto whitespace-pre-line text-xl lg:text-2xl text-hitambaznas text-center font-semibold mt-4">Bayar
             Zakat
-          </h5>
+          </p>
         </div>
         <!-- Item Bayar Zakat -->
         <div class="w-auto mx-auto hover:scale-125 transition duration-500">
           <div class="w-32 h-32 mx-auto flex items-center justify-center rounded-full bg-kuningbaznas1 shadow-lg">
-            <img src="{{ asset('assets/img/icon-call.svg') }}" alt="icon-consultation" width="auto" height="60px" class="h-16 w-auto">
+            <img src="{{ asset('assets/img/icon-call.svg') }}" alt="icon-consultation" width="100%" height="100%" class="h-16 w-auto">
           </div>
-          <h5 class="mx-auto whitespace-pre-line text-xl lg:text-2xl text-hitambaznas text-center font-semibold mt-4">Konsultasi
+          <p class="mx-auto whitespace-pre-line text-xl lg:text-2xl text-hitambaznas text-center font-semibold mt-4">Konsultasi
             Zakat
-          </h5>
+          </p>
         </div>
         <!-- Item Konsultasi -->
       </div>
@@ -136,7 +137,7 @@
 </div>
 <!-- Section Layanan -->
 
-<div x-data="{ visible: false }" x-intersect="visible = true" id="section-program" class="w-full
+<div x-cloak x-data="{ visible: false }" x-intersect="visible = true" id="section-program" class="w-full
             h-full
             relative
             overflow-hidden
@@ -164,7 +165,7 @@
               <img src="{{ asset('assets/img/icon-smart.svg') }}" alt="icon-calculator" width="auto" height="60px" class="h-16 w-16">
             </div>
             <div class="flex flex-col self-start">
-              <h5 class="text-lg lg:text-xl text-hitambaznas font-bold">Lampung Utara Cerdas</h5>
+              <p class="text-lg lg:text-xl text-hitambaznas font-bold">Lampung Utara Cerdas</p>
               <span class="text-sm lg:text-base text-hitambaznas font-normal mt-2">Bantuan perlengkapan sekolah dan beasiswa bagi peserta didik beprestasi dari keluarga fakir-miskin tingkat TK/SD/SMP/SMA/SMK.</span>
             </div>
           </div>
@@ -176,7 +177,7 @@
               <img src="{{ asset('assets/img/icon-pray.svg') }}" alt="icon-calculator" width="auto" height="60px" class="h-16 w-16">
             </div>
             <div class="flex flex-col self-start">
-              <h5 class="text-lg lg:text-xl text-hitambaznas font-bold">Lampung Utara Taqwa</h5>
+              <p class="text-lg lg:text-xl text-hitambaznas font-bold">Lampung Utara Taqwa</p>
               <span class="text-sm lg:text-base text-hitambaznas font-normal mt-2">Pelatihan untuk takmir Mmasjid, bantuan operasional TPA, bantuan untuk sabilillah, dan pengembangan SDM dan syiar Islam.</span>
             </div>
           </div>
@@ -188,7 +189,7 @@
               <img src="{{ asset('assets/img/icon-give.svg') }}" alt="icon-calculator" width="auto" height="60px" class="h-16 w-16">
             </div>
             <div class="flex flex-col self-start">
-              <h5 class="text-lg lg:text-xl text-hitambaznas font-bold">Lampung Utara Makmur</h5>
+              <p class="text-lg lg:text-xl text-hitambaznas font-bold">Lampung Utara Makmur</p>
               <span class="text-sm lg:text-base text-hitambaznas font-normal mt-2">Training kewirausahaan untuk dhuafa, bantuan modal kerja bergulir (kelompok/individu).</span>
             </div>
           </div>
@@ -200,7 +201,7 @@
               <img src="{{ asset('assets/img/icon-care.svg') }}" alt="icon-calculator" width="auto" height="60px" class="h-16 w-16">
             </div>
             <div class="flex flex-col self-start">
-              <h5 class="text-lg lg:text-xl text-hitambaznas font-bold">Lampung Utara Peduli</h5>
+              <p class="text-lg lg:text-xl text-hitambaznas font-bold">Lampung Utara Peduli</p>
               <span class="text-sm lg:text-base text-hitambaznas font-normal mt-2">Santunan korban bencana alam, santunan fakir lansia dan dhuafa, santunan anak yatim/piatu, santunan untuk muallaf, ghorimin dan ibnu sabil.</span>
             </div>
           </div>
@@ -212,7 +213,7 @@
               <img src="{{ asset('assets/img/icon-health.svg') }}" alt="icon-calculator" width="auto" height="60px" class="h-16 w-16">
             </div>
             <div class="flex flex-col self-start">
-              <h5 class="text-lg lg:text-xl text-hitambaznas font-bold">Lampung Utara Sehat</h5>
+              <p class="text-lg lg:text-xl text-hitambaznas font-bold">Lampung Utara Sehat</p>
               <span class="text-sm lg:text-base text-hitambaznas font-normal mt-2">Bantuan pengobatan bagi keluarga fakir-miskin atau dhuafa, khitanan masal bagi anak yatim/piatu dan keluarga miskin.</span>
             </div>
           </div>
@@ -226,7 +227,7 @@
 <!-- Section Program Unggulan -->
 
 
-<div x-data="{ visible: false }" x-intersect="visible = true" id="section-berita" class="w-full
+<div x-cloak x-data="{ visible: false }" x-intersect="visible = true" id="section-berita" class="w-full
             h-full
             relative
             overflow-hidden
@@ -282,7 +283,7 @@
 </div>
 <!-- Section Berita -->
 
-<div class="lightbox" x-data="{lightboxOpen: false, imgSrc: ''}" x-show="lightboxOpen" x-transition
+<div class="lightbox" x-cloak x-data="{lightboxOpen: false, imgSrc: ''}" x-show="lightboxOpen" x-transition
   @lightbox.window="lightboxOpen = true; imgSrc = $event.detail; console.log($event.detail)">
   <div class="lightbox-container relative">
     <button x-on:click="lightboxOpen = false" class="absolute top-0 right-0 text-white bg-black/25 rounded-full h-8 w-8 flex items-center justify-center"><i class="fas fa-times"></i></button>
@@ -291,7 +292,7 @@
 </div>
 <!-- Lightbox -->
 
-<div x-data="{ visible: false }" x-intersect="visible = true" id="section-galeri" class="w-full
+<div x-cloak x-data="{ visible: false }" x-intersect="visible = true" id="section-galeri" class="w-full
             h-full
             relative
             overflow-hidden
@@ -346,7 +347,7 @@
         </template>
       </div>
 
-      <a href="#" class="text-sm lg:text-base bg-hijaubaznas text-white px-10 py-2.5 rounded-lg font-semibold mt-6 text-center hover:bg-kuningbaznas1 transition-all duration-500 shadow-lg">Lihat Lainnya</a>
+      <a href="{{ route('gallery.index') }}" class="text-sm lg:text-base bg-hijaubaznas text-white px-10 py-2.5 rounded-lg font-semibold mt-6 text-center hover:bg-kuningbaznas1 transition-all duration-500 shadow-lg">Lihat Lainnya</a>
 
     </div>
   </div>

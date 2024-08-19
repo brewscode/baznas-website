@@ -21,6 +21,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\BayarZakatController;
 use App\Http\Controllers\CalculatorZakatController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController as FrontEndPageController;
 use App\Http\Controllers\PostController as FrontEndPostController;
@@ -199,6 +200,8 @@ Route::get('/kalkulator-zakat', [CalculatorZakatController::class, 'index'])->na
 Route::get('/laporan', [ReportController::class, 'index'])->name('report.index');
 Route::get('/bayar-zakat', [BayarZakatController::class, 'index'])->name('zakat_payment.index');
 Route::post('/bayar-zakat', [BayarZakatController::class, 'store'])->name('zakat_payment.store');
+Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery.index');
+Route::get('/galeri/{albumId}', [GalleryController::class, 'show'])->name('gallery.show');
 Route::get('/berita', [FrontEndPostController::class, 'index'])->name('post.index');
 Route::get('/berita/kategori/{categorySlug}', [FrontEndPostController::class, 'showByCategory'])->name('post.show_category');
 Route::get('/{slug}', [FrontEndPageController::class, 'show'])->name('page.show');

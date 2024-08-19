@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\BankList;
 use App\Models\LandingPageSetting;
 use App\Models\MenuItem;
 use App\Models\SocialLink;
@@ -61,6 +62,12 @@ class AppServiceProvider extends ServiceProvider
             $dataSocial = SocialLink::select('*')
                 ->get();
             $view->with('dataSocial', $dataSocial);
+        });
+
+        View::composer(['partials.footer'], function ($view) {
+            $dataBank = BankList::select('name', 'account_name', 'account_number', 'image')
+                ->get();
+            $view->with('dataBank', $dataBank);
         });
     }
 }

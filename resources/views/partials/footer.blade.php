@@ -25,8 +25,8 @@
                 <div class="flex items-center gap-4">
                     <img src="{{ asset('assets/img/logo-garuda.png') }}" alt="icon-garuda" width="100%" height="100%" class="object-cover object-center h-20 w-20">
                     <div class="flex flex-col">
-                        <h5 class="text-3xl lg:text-4xl text-white font-semibold tracking-wide">BAZNAS</h5>
-                        <h5 class="text-sm lg:text-base text-white font-normal">Kab. Lampung Utara</h5>
+                        <p class="text-3xl lg:text-4xl text-white font-semibold tracking-wide">BAZNAS</p>
+                        <p class="text-sm lg:text-base text-white font-normal">Kab. Lampung Utara</p>
                     </div>
                 </div>
                 <p class="text-xs lg:text-sm text-white font-normal max-w-full lg:max-w-60">Lembaga Pemerintah Non Struktural yang bertanggungjawab dalam pengelolaan zakat di wilayah Kabupaten Lampung Utara</p>
