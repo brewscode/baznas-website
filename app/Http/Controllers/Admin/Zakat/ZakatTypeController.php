@@ -11,6 +11,12 @@ use Yajra\DataTables\Facades\DataTables;
 
 class ZakatTypeController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin|Admin']);
+    }
+
     /*
         Fungsi menampilkan data jenis zakat
     */

@@ -26,8 +26,10 @@ class BayarZakatController extends Controller
             ->whereNull('parent_id')
             ->get();
 
-
-        return view('view_zakat_payment', compact('personTitles', 'bankLists', 'zakatTypes'));
+        $dataBank = BankList::select('name', 'account_name', 'account_number', 'image')
+            ->get();
+        
+        return view('view_zakat_payment', compact('personTitles', 'bankLists', 'zakatTypes', 'dataBank'));
     }
 
     /*

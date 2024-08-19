@@ -20,6 +20,11 @@ use Intervention\Image\Drivers\Gd\Driver;
 
 class PostController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin|Admin|Writer']);
+    }
+    
     /*
         Fungsi menampilkan data artikel
     */

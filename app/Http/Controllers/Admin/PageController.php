@@ -19,6 +19,12 @@ use Intervention\Image\Drivers\Gd\Driver;
 
 class PageController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin|Admin']);
+    }
+    
     /*
         Fungsi menampilkan data halaman
     */

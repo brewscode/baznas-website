@@ -14,6 +14,12 @@ use Yajra\DataTables\Facades\DataTables;
 class ZakatPaymentController extends Controller
 {
     const PATH_UPLOAD = 'public/proof/payment/';
+
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin|Admin']);
+    }
+
     /*
         Fungsi menampilkan data pembayaran zakat
     */

@@ -97,6 +97,24 @@
             <div class="max-w-md mx-auto mb-4 flex items-center gap-4">
                 <button type="button" x-on:click="step='pembayaran'" class="w-full text-sm lg:text-base bg-hijaubaznas text-white px-10 py-2.5 rounded-lg font-semibold mt-6 text-center hover:bg-kuningbaznas1 transition-all duration-500 shadow-lg">Lanjutkan Pembayaran</button>
             </div>
+
+            <div class="max-w-md mx-auto mb-4 flex items-center gap-4 mt-14">
+                <p class="block mb-2 text-sm lg:text-base font-medium text-gray-900">Daftar Rekening BAZNAS</p>
+            </div>
+            <div class="max-w-md mx-auto flex flex-col gap-2">
+                @foreach ($dataBank as $item)
+                <div class="relative flex flex-row items-center gap-2 bg-white border border-gray-100 box-border rounded-xl shadow-lg hover:shadow-2xl px-2 py-1.5 transition-all duration-300">
+                    <div class="flex items-center justify-center w-16 h-16 bg-gray-200 overflow-hidden">
+                        <img src="{{ asset('storage/images/bank/' . $item->image) }}" alt="Thumbnail {{ $item->name }}" width="100%" height="100%" class="object-contain object-center h-16 w-16">
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <p class="block mb-2 text-xs font-medium text-gray-900">{{ $item->name }}</p>
+                        <p class="block mb-2 text-xs font-normal text-gray-900">{{ 'Nama. Rekening: ' . $item->account_name }}</p>
+                        <p class="block text-xs font-normal text-gray-900">{{ 'No. Rekening: ' . $item->account_number }}</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
         </div>
     </template>
 

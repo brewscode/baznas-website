@@ -20,11 +20,18 @@ class PostController extends Controller
             ->select('*')
             ->where('post_type', 'post')
             ->where('title', 'like', '%' . $request->keyword . '%')
-            ->paginate(2);
+            ->where('is_active', true)
+            ->withTotalVisitCount()
+            ->paginate(10)
+            ->withQueryString();
 
         $categories = Category::select('id', 'title', 'meta_title', 'slug')
             ->where('is_active', true)
             ->get();
+
+            //store visit()
+        visitor()->visit(); 
+
         return view('view_post_list', compact('posts', 'categories'));
     }
 
@@ -44,11 +51,18 @@ class PostController extends Controller
                 $query->where('category_id', $category->id);
             })
             ->where('title', 'like', '%' . $request->keyword . '%')
-            ->paginate(2);
+            ->where('is_active', true)
+            ->withTotalVisitCount()
+            ->paginate(10)
+            ->withQueryString();
 
         $categories = Category::select('id', 'title', 'meta_title', 'slug')
             ->where('is_active', true)
             ->get();
+
+            //store visit()
+        visitor()->visit(); 
+        
         return view('view_post_list', compact('posts', 'categories'));
     }
 
@@ -63,7 +77,16 @@ class PostController extends Controller
 
         $post->load(['author', 'categories', 'tags']);
         // untuk visitor counter
-        $post->visit()->withIP()->withSession()->withUser();
+        $post->visit()->hourlyIntervals()->withIP()->withSession()->withUser();
+
+        // $category = $post->categories->pluck('id')->toArray();
+        // $relatedPost = Post::select('id', 'title', 'thumbnail', 'slug', 'created_at')
+        // ->where('post_type', 'post')
+        // ->whereHas('categories', function($query) use ($category) {
+        //     $query->whereIn('categories.id', $category);
+        // })
+        // ->limit(6)
+        // ->get();
 
         $categories = Category::select('id', 'title', 'meta_title', 'slug')
             ->where('is_active', true)

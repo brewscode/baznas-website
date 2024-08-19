@@ -11,6 +11,12 @@ use Illuminate\Support\Facades\DB;
 
 class LandingPageSettingController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin|Admin']);
+    }
+    
     /*
         Fungsi menampilkan form setting landing page
     */

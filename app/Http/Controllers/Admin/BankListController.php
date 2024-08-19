@@ -18,6 +18,12 @@ class BankListController extends Controller
 {
     const PATH_THUMBNAIL = 'public/images/bank/';
     const HEIGHT_THUMBNAIL = 300;
+
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin|Admin']);
+    }
+
     /*
         Fungsi menampilkan data list bank
     */

@@ -12,6 +12,11 @@ use Yajra\DataTables\Facades\DataTables;
 
 class RoleController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin']);
+    }
+    
     /*
         Fungsi menampilkan data role
     */

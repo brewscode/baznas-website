@@ -13,8 +13,16 @@ class ReportController extends Controller
     public function index(Request $request)
     {
         $data = Report::select('id', 'name', 'type', 'date', 'total_download', 'url', 'created_at', 'updated_at')
-            ->paginate(10);
-        
-        return view('view_report', compact('data'));
+            ->where(function ($query) use ($request) {
+                if ($request->has('type') && !empty($request->type)) {
+                    $query->where('type', $request->type);
+                }
+            })
+            ->paginate(10)
+            ->withQueryString();
+
+        $reportTypes = Report::types();
+
+        return view('view_report', compact('data', 'reportTypes'));
     }
 }

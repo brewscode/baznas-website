@@ -24,29 +24,16 @@ class GalleryController extends Controller
     // Menampilkan semua foto berdasarkan album
     public function show($albumId)
     {
+        $album = Album::findOrFail($albumId);
         $galleries = AlbumImage::where('album_id', $albumId)->paginate(11);
         $galleries->getCollection()->transform(function ($item) {
             $item->image = asset('storage/images/gallery') . '/' . $item->image;
             return $item;
         });
 
-        // create masonry 
-        // $masonryImages = [];
-        // $counter1 = 0;
-        // $counter2 = 0;
+        //store visit()
+        visitor()->visit(); 
 
-        // foreach ($galleries->getCollection() as $key => $value) {
-        //     if (($key > 0 && (($key) % 3) == 0) || ($key == 0)) {
-        //         if ($key > 0) {
-        //             $counter1++;
-        //         }
-        //         $counter2 = 0;
-        //         $masonryImages[$counter1] = [];
-        //     }
-        //     $masonryImages[$counter1][$counter2] = $value;
-        //     $counter2++;
-        // }
-
-        return view('view_album_photo_list', compact('galleries'));
+        return view('view_album_photo_list', compact('album','galleries'));
     }
 }

@@ -22,6 +22,12 @@ class GalleryPhotoController extends Controller
     const HEIGHT_THUMBNAIL = 300;
     const PATH_PHOTO = 'public/images/gallery/';
     const HEIGHT_PHOTO = 1080;
+
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin|Admin']);
+    }
+
     /*
         Fungsi menampilkan data album
     */

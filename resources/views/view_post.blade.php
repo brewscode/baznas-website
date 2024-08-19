@@ -16,7 +16,7 @@
             </div>
             <div class="flex items-center gap-2 text-gray-500">
                 <i class="fas fa-calendar-alt"></i>
-                <span class="text-xs lg:text-sm font-normal">{{ namaHari($post->created_at->format('D')) . ', ' . $post->created_at->format('d/m/Y') }}</span>
+                <span class="text-xs lg:text-sm font-normal">{{ namaHari($post->created_at->format('D')) . ', ' . $post->created_at->format('d/m/Y H:i:s') }}</span>
             </div>
             <div class="flex items-center gap-2 text-gray-500">
                 |

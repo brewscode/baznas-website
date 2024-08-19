@@ -68,14 +68,14 @@ Route::prefix('zup3r4dm')->middleware(['auth'])->group(function () {
             Route::delete('/{id}/destroy', [RoleController::class, 'destroy'])->name('admin.role.destroy');
         });
         // Routing untuk data permission
-        Route::prefix('permission')->group(function () {
-            Route::get('/', [PermissionController::class, 'index'])->name('admin.permission.view');
-            Route::get('/create', [PermissionController::class, 'create'])->name('admin.permission.create');
-            Route::get('/store', [PermissionController::class, 'store'])->name('admin.permission.store');
-            Route::get('/{id}/edit', [PermissionController::class, 'edit'])->name('admin.permission.edit');
-            Route::get('/{id}/update', [PermissionController::class, 'update'])->name('admin.permission.update');
-            Route::get('/{id}/destroy', [PermissionController::class, 'destroy'])->name('admin.permission.destroy');
-        });
+        // Route::prefix('permission')->group(function () {
+        //     Route::get('/', [PermissionController::class, 'index'])->name('admin.permission.view');
+        //     Route::get('/create', [PermissionController::class, 'create'])->name('admin.permission.create');
+        //     Route::get('/store', [PermissionController::class, 'store'])->name('admin.permission.store');
+        //     Route::get('/{id}/edit', [PermissionController::class, 'edit'])->name('admin.permission.edit');
+        //     Route::get('/{id}/update', [PermissionController::class, 'update'])->name('admin.permission.update');
+        //     Route::get('/{id}/destroy', [PermissionController::class, 'destroy'])->name('admin.permission.destroy');
+        // });
     });
 
     // Routing untuk data kategori post

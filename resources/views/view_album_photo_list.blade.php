@@ -28,7 +28,7 @@
 
 @section('content')
 <div class="w-full flex flex-col">
-    <h1 class="text-xl lg:text-3xl text-hitambaznas font-semibold mb-6">Galeri Foto</h1>
+    <h1 class="text-xl lg:text-3xl text-hitambaznas font-semibold mb-6">Galeri Foto {{ $album->name }}</h1>
     <div x-cloak class="lightbox" x-data="{lightboxOpen: false, imgSrc: ''}" x-show="lightboxOpen" x-transition
         @lightbox.window="lightboxOpen = true; imgSrc = $event.detail; console.log($event.detail)">
         <div class="lightbox-container relative">

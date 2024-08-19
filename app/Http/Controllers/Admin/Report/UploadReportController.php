@@ -15,6 +15,12 @@ use Yajra\DataTables\Facades\DataTables;
 class UploadReportController extends Controller
 {
     const PATH_UPLOAD = 'public/report/';
+
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin|Admin']);
+    }
+
     /*
         Fungsi menampilkan data report
     */

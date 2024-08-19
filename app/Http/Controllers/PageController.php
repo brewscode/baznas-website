@@ -15,6 +15,8 @@ class PageController extends Controller
         ->where('slug', $slug)
         ->firstOrFail();
 
+        $page->visit()->hourlyIntervals()->withIP()->withSession()->withUser();
+        
         return view('view_page', compact('page'));
     }
 }

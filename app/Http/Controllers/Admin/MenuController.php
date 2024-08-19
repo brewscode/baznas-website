@@ -14,6 +14,12 @@ use Yajra\DataTables\Facades\DataTables;
 
 class MenuController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin|Admin']);
+    }
+
     /*
         Fungsi menampilkan data menu
     */

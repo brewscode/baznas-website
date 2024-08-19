@@ -12,6 +12,11 @@ use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['role:SuperAdmin|Admin|Writer']);
+    }
+
     /*
         Fungsi menampilkan data kategori
     */

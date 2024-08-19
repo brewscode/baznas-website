@@ -63,11 +63,5 @@ class AppServiceProvider extends ServiceProvider
                 ->get();
             $view->with('dataSocial', $dataSocial);
         });
-
-        View::composer(['partials.footer'], function ($view) {
-            $dataBank = BankList::select('name', 'account_name', 'account_number', 'image')
-                ->get();
-            $view->with('dataBank', $dataBank);
-        });
     }
 }

@@ -8,15 +8,36 @@
         <h1 class="text-xl lg:text-3xl text-hitambaznas font-semibold mb-6">Berita</h1>
         @forelse ($posts as $item)
         <div class="w-full flex bg-white border border-gray-100 box-border rounded-xl shadow-lg hover:shadow-2xl mb-8 transition-all duration-300">
-            <div class="flex items-center justify-center w-1/2 h-60 rounded-l-xl bg-gray-200 overflow-hidden">
-                <img src="{{ asset('storage/images/thumbnail/' . $item->thumbnail) }}" alt="Artikel {{ $item->title }}" width="100%" height="100%" class="object-cover object-center h-60 w-full" draggable="false">
+            <div class="flex items-center justify-center w-1/2 h-48 rounded-l-xl bg-gray-200 overflow-hidden">
+                <img src="{{ asset('storage/images/thumbnail/' . $item->thumbnail) }}" alt="Artikel {{ $item->title }}" width="100%" height="100%" class="object-cover object-center h-48 w-full" draggable="false">
             </div>
+
             <div class="w-full flex flex-col px-6 py-6">
                 <a href="{{ route('post.show', $item->slug) }}">
-                    <h5 class="text-sm lg:text-base text-hitambaznas hover:text-hijaubaznas font-semibold transition-all duration-300">{{ \Illuminate\Support\Str::limit($item->title, 65, $end='...') }}</h5>
+                    <h5 class="text-base lg:text-lg text-hitambaznas hover:text-hijaubaznas font-semibold transition-all duration-300">{{ \Illuminate\Support\Str::limit($item->title, 100, $end='...') }}</h5>
                 </a>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2 text-gray-500">
+                        <i class="fas fa-user text-xs"></i>
+                        <span class="text-xs font-normal">{{ $item->author->name }}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-500">
+                        |
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-500">
+                        <i class="fas fa-calendar-alt text-xs"></i>
+                        <span class="text-xs font-normal">{{ namaHari($item->created_at->format('D')) . ', ' . $item->created_at->format('d/m/Y H:i:s') }}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-500">
+                        |
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-500">
+                        <i class="fas fa-eye text-xs"></i>
+                        <span class="text-xs font-normal">{{ $item->visit_count_total . 'x' }}</span>
+                    </div>
+                </div>
                 <div class="text-xs lg:text-sm text-hitambaznas font-light mt-2">
-                    {!! \Illuminate\Support\Str::limit(strip_tags($item->body), 120, $end='...') !!}
+                    {!! \Illuminate\Support\Str::limit(strip_tags($item->body), 200, $end='...') !!}
                 </div>
             </div>
         </div>
