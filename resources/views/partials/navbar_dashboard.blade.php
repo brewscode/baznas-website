@@ -2,8 +2,19 @@
     <div class="container-fluid py-1 px-3">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">
-                <li class="breadcrumb-item text-sm"><a class="opacity-5 text-white" href="javascript:;">Pages</a></li>
-                <li class="breadcrumb-item text-sm text-white active" aria-current="page">Dashboard</li>
+                <?php $link = "" ?>
+                @for($i = 1; $i <= count(Request::segments()); $i++)
+                    @if($i < count(Request::segments()) & $i> 0)
+                    <?php $link .= "/" . request()->segment($i); ?>
+                    @if ($i == 1)
+                    <li class="breadcrumb-item text-sm"><a class="opacity-5 text-white" href="<?= $link ?>">Dashboard</a></li>
+                    @else
+                    <li class="breadcrumb-item text-sm"><a class="opacity-5 text-white" href="<?= $link ?>">{{ ucwords(str_replace('-',' ',request()->segment($i)))}}</a></li>
+                    @endif
+                    @else
+                    <li class="breadcrumb-item text-sm text-white active" aria-current="page">{{ucwords(str_replace('-',' ',request()->segment($i)))}}</li>
+                    @endif
+                    @endfor
             </ol>
             <h6 class="font-weight-bolder text-white mb-0">Dashboard</h6>
         </nav>

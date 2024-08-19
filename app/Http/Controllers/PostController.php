@@ -29,9 +29,6 @@ class PostController extends Controller
             ->where('is_active', true)
             ->get();
 
-            //store visit()
-        visitor()->visit(); 
-
         return view('view_post_list', compact('posts', 'categories'));
     }
 
@@ -59,9 +56,6 @@ class PostController extends Controller
         $categories = Category::select('id', 'title', 'meta_title', 'slug')
             ->where('is_active', true)
             ->get();
-
-            //store visit()
-        visitor()->visit(); 
         
         return view('view_post_list', compact('posts', 'categories'));
     }
