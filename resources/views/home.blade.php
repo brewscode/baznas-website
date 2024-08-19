@@ -276,7 +276,7 @@
         @endforeach
       </div>
 
-      <a href="#" class="text-sm lg:text-base text-hijaubaznas font-semibold mt-6 text-center hover:underline transition-all duration-150">Lihat Semua</a>
+      <a href="{{ route('post.index') }}" class="text-sm lg:text-base text-hijaubaznas font-semibold mt-6 text-center hover:underline transition-all duration-150">Lihat Semua</a>
     </div>
   </div>
 </div>

@@ -25,6 +25,7 @@
                                 <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Donatur</th>
                                 <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Tanggal</th>
                                 <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Nominal</th>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Status</th>
                                 <th class="text-uppercase text-secondary text-xxs opacity-7 ps-2">Aksi</th>
                             </tr>
                         </thead>
@@ -74,6 +75,11 @@
                 width: '25%',
                 data: 'amount',
                 name: 'amount'
+            },
+            {
+                width: '5%',
+                data: 'status',
+                name: 'status'
             },
             {
                 width: 'auto',

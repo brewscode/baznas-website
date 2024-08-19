@@ -14,7 +14,7 @@ class IndonesianPhoneNumber implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (preg_match('/^628[0-9]{8,12}$/', $value)) {
+        if (!preg_match('/^628[0-9]{8,12}$/', $value)) {
             $fail('Format :attribute tidak valid. Harap gunakan format 628xxxxxxxxxx.');
         }
     }

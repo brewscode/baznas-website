@@ -76,7 +76,7 @@
 
             <div class="max-w-md mx-auto mb-4">
                 <label for="phone" class="block mb-2 text-sm lg:text-base font-normal text-gray-900">No Telepon <span>*</span></label>
-                <input type="text" id="phone" name="phone" x-model="personPhone" class="bg-white border border-gray-300 text-gray-900 text-sm lg:text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Telepon">
+                <input type="text" id="phone" name="phone" x-model="personPhone" class="bg-white border border-gray-300 text-gray-900 text-sm lg:text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="628xxxx...">
                 @error('phone')
                 <span class="text-red-500 text-xs">{{ $message }}</span>
                 @enderror
@@ -91,7 +91,7 @@
             </div>
 
             <p class="max-w-md mx-auto">
-                *Dengan mengisi formulir ini, donatur akan menerima Bukti Setor Zakat (BSZ), laporan penyaluran, info layanan BAZNAS melalui email & whatsapp
+                *Dengan mengisi formulir ini, donatur akan menerima Bukti Setor Zakat (BSZ), laporan penyaluran, info layanan BAZNAS melalui whatsapp
             </p>
 
             <div class="max-w-md mx-auto mb-4 flex items-center gap-4">
@@ -133,7 +133,7 @@
                 @enderror
             </div>
             <p class="max-w-md mx-auto">
-                *Bukti pembayaran yang dikirim akan kami verifikasi. Setelah itu akan kami informasikan melalui email & whatsapp.
+                *Bukti pembayaran yang dikirim akan kami verifikasi. Setelah itu akan kami informasikan melalui whatsapp.
             </p>
             <div class="max-w-md mx-auto mb-4 flex flex-col items-center gap-4">
                 <button type="button" x-on:click="submit" class="w-full text-sm lg:text-base bg-hijaubaznas text-white px-10 py-2.5 rounded-lg font-semibold mt-6 text-center hover:bg-kuningbaznas1 transition-all duration-500 shadow-lg">Konfirmasi</button>

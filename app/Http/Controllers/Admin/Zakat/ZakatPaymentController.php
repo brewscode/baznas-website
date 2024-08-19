@@ -59,7 +59,18 @@ class ZakatPaymentController extends Controller
                 ->addColumn('amount', function ($row) {
                     return number_format($row->amount, '0', ',', '.');
                 })
-                ->rawColumns(['action', 'zakat_type', 'bank', 'donatur', 'date', 'amount'])
+                ->addColumn('status', function ($row) {
+                    $bg = '';
+                    if ($row->status == 'completed') {
+                        $bg = 'bg-success';
+                    } elseif ($row->status == 'cancelled') {
+                        $bg = 'bg-secondary';
+                    } else {
+                        $bg = 'bg-info';
+                    }
+                    return '<span class="badge px-4 py-2 rounded-2 ' . $bg . ' text-xs">' . ZakatPayment::statuses()[$row->status] . '</span>';
+                })
+                ->rawColumns(['action', 'zakat_type', 'bank', 'donatur', 'date', 'amount', 'status'])
                 ->make(true);
         }
 
@@ -76,7 +87,14 @@ class ZakatPaymentController extends Controller
             'zakatTypes',
             'bank',
         ]);
-        return view('dashboard_admin.zakat_payment.edit_zakat_payment', compact('data'));
+        $message = '';
+        if ($data->status == 'completed') {
+            $message = 'Assalamualaikum, Konfirmasi pembayaran zakat Anda sudah kami terima dan akan segera kami salurkan. \r\rTerimakasih atas kepercayaan dan kerjasamanya';
+        }
+        if ($data->status == 'cancelled') {
+            $message = 'Assalamualaikum, mohon maaf untuk konfirmasi pembayaran zakat Anda kami batalkan, \radapun alasan pembatalan yaitu: ' . $data->remarks . ' . \r\rSilakan lakukan pembayaran ulang & konfirmasi pembayaran kembali.\rTerimakasih atas kepercayaan dan kerjasamanya';
+        }
+        return view('dashboard_admin.zakat_payment.edit_zakat_payment', compact('data', 'message'));
     }
 
     /*
@@ -112,7 +130,7 @@ class ZakatPaymentController extends Controller
 
             $payment->update([
                 'remarks' => $request->remarks,
-                'status' => 'canceled',
+                'status' => 'cancelled',
             ]);
 
             DB::commit();

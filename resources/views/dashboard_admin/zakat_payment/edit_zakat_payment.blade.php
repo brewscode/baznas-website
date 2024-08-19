@@ -112,11 +112,11 @@
                         </div>
                         <button type="submit" class="btn btn-primary btn-sm">Konfirmasi Pembayaran</button>
                         @endif
-                        @if ($data->status == 'completed')
+                        @if ($data->status != 'pending')
                         <div class="col-md-12 mt-4">
                             <p class="text-xs text-secondary fst-italic">*Notifikasi akan dikirimkan ke donatur melalui whatsapp web. Pastikan whatsapp admin sudah login di perangkat yang sama.</p>
                         </div>
-                        <a href="https://api.whatsapp.com/send?phone={{ $data->phone }}&text=urlencodedtext" class="btn btn-primary btn-sm"><i class="fab fa-whatsapp me-2"></i> Kirim Notifikasi</a>
+                        <a target="_blank" href="javascript:void(0);" x-on:click="sendNotifWa('{{ $data->phone }}', '{{ $message }}')" class="btn btn-primary btn-sm"><i class="fab fa-whatsapp me-2"></i> Kirim Notifikasi</a>
                         @endif
                     </form>
                 </template>
@@ -164,6 +164,9 @@
     document.addEventListener('alpine:init', () => {
         Alpine.data('payment', () => ({
             page: 'confirm',
+            sendNotifWa(phone, message) {
+                const win = window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+            }
         }));
     });
 </script>
