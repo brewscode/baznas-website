@@ -10,8 +10,10 @@
                 <div class="d-flex align-items-center">
                     <p class="mb-0">Form Pembayaran Zakat</p>
                     <a href="{{ url()->previous() }}" class="btn btn-secondary btn-sm ms-auto">Kembali</a>
+                    @if ($data->status == 'pending')
                     <button type="button" x-on:click="page='confirm'" class="btn btn-dark btn-sm ms-2">Form Konfirmasi</button>
                     <button type="button" x-on:click="page='cancel'" class="btn btn-dark btn-sm ms-2">Form Pembatalan</button>
+                    @endif
                 </div>
             </div>
             <div class="card-body">
@@ -104,12 +106,21 @@
                                 </div>
                             </div>
                         </div>
+                        @if ($data->status == 'pending')
                         <div class="col-md-12 mt-4">
                             <p class="text-xs text-secondary fst-italic">*Tekan tombol konfirmasi pembayaran untuk update status pembayaran ke donatur.</p>
                         </div>
                         <button type="submit" class="btn btn-primary btn-sm">Konfirmasi Pembayaran</button>
+                        @endif
+                        @if ($data->status == 'completed')
+                        <div class="col-md-12 mt-4">
+                            <p class="text-xs text-secondary fst-italic">*Notifikasi akan dikirimkan ke donatur melalui whatsapp web. Pastikan whatsapp admin sudah login di perangkat yang sama.</p>
+                        </div>
+                        <a href="https://api.whatsapp.com/send?phone={{ $data->phone }}&text=urlencodedtext" class="btn btn-primary btn-sm"><i class="fab fa-whatsapp me-2"></i> Kirim Notifikasi</a>
+                        @endif
                     </form>
                 </template>
+                @if ($data->status == 'pending')
                 <template x-if="page=='cancel'">
                     <form id="form-cancel" action="{{ route('admin.zakat_payment.cancel', $data->id) }}" method="post" class="mt-4">
                         @csrf
@@ -123,6 +134,9 @@
                                     <label for="remarks" class="form-control-label">Alasan pembatalan</label>
                                     <input class="form-control" type="text" id="remarks" name="remarks" placeholder="Alamat">
                                 </div>
+                                @error('remarks')
+                                <span class="text-danger text-xs">{{ $message }}</span>
+                                @enderror
                             </div>
                         </div>
                         <div class="col-md-12 mt-4">
@@ -131,6 +145,7 @@
                         <button type="submit" class="btn btn-primary btn-sm">Batalkan Pembayaran</button>
                     </form>
                 </template>
+                @endif
             </div>
         </div>
     </div>

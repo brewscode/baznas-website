@@ -103,7 +103,7 @@
             let formDelete = document.getElementById('form-delete-row');
             if (result.isConfirmed) {
                 if (formDelete) {
-                    let urlDelete = "{{ route('admin.report.destroy', ':id') }}";
+                    let urlDelete = "{{ route('admin.zakat_payment.destroy', ':id') }}";
                     urlDelete = urlDelete.replace(':id', id);
                     formDelete.action = urlDelete;
                     formDelete.submit();

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\ZakatPayment;
 
 use App\Models\ZakatPayment;
+use App\Rules\IndonesianPhoneNumber;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ZakatPaymentStoreRequest extends FormRequest
@@ -27,7 +28,7 @@ class ZakatPaymentStoreRequest extends FormRequest
             'person_title' => ['required', 'string', 'max:10', 'in:' . implode(',', array_keys(ZakatPayment::personTitles()))],
             'name' => ['required', 'string', 'max:100'],
             'email' => ['nullable', 'email', 'max:100'],
-            'phone'  => ['required', 'string', 'max:15'],
+            'phone'  => ['required', 'string', 'max:15', new IndonesianPhoneNumber],
             'amount'  => ['required', 'numeric'],
             'bank_id' => ['required', 'exists:bank_lists,id'],
             'proof' => ['required', 'file', 'mimes:png,jpg,jpeg,pdf', 'max:2048'],
@@ -52,6 +53,7 @@ class ZakatPaymentStoreRequest extends FormRequest
             'phone.required' => 'Telepon wajib diisi',
             'phone.string' => 'Telepon harus berupa karakter',
             'phone.max' => 'Telepon maksimal 15 karakter',
+            'phone.phone_number' => 'Format telepon tidak valid. Harap gunakan format 628xxxxxxxxxx.',
             'amount.required' => 'Nilai zakat wajib diisi',
             'amount.numeric' => 'Nilai zakat harus berupa angka',
             'bank_id.required' => 'Bank wajib diisi',
