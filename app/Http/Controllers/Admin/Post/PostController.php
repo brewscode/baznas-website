@@ -28,6 +28,7 @@ class PostController extends Controller
         if ($request->ajax()) {
             $data = Post::select('id', 'title', 'meta_title', 'slug', 'is_active', 'created_at', 'updated_at')
                 ->where('post_type', 'post')
+                ->withTotalVisitCount()
                 ->limit(100)
                 ->get();
 
@@ -43,6 +44,9 @@ class PostController extends Controller
                 })
                 ->addColumn('meta_title', function ($row) {
                     return Str::limit($row->meta_title, 30, '...');
+                })
+                ->addColumn('visitor_counter', function ($row) {
+                    return $row->visit_count_total;
                 })
                 ->addColumn('slug', function ($row) {
                     return Str::limit($row->slug, 30, '...');

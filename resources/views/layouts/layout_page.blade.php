@@ -77,7 +77,7 @@
 
     @vite('resources/js/app.js')
 
-    @stack('script')
+    @stack('scripts')
 
 </body>
 

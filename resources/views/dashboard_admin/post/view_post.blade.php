@@ -24,6 +24,7 @@
                                 <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Judul</th>
                                 <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Meta</th>
                                 <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Slug</th>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Visitor</th>
                                 <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Status</th>
                                 <th class="text-uppercase text-secondary text-xxs opacity-7 ps-2">Aksi</th>
                             </tr>
@@ -69,6 +70,11 @@
                 width: '25%',
                 data: 'slug',
                 name: 'slug'
+            },
+            {
+                width: '5%',
+                data: 'visitor_counter',
+                name: 'visitor_counter'
             },
             {
                 width: '25%',

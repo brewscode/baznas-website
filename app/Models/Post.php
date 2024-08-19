@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use Coderflex\Laravisit\Concerns\CanVisit;
+use Coderflex\Laravisit\Concerns\HasVisits;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Stevebauman\Purify\Facades\Purify;
 
-class Post extends Model
+class Post extends Model implements CanVisit
 {
     use HasFactory;
+    use HasVisits;
 
     protected $fillable = [
         'author_id',

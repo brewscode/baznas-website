@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\Post\CategoryController;
 use App\Http\Controllers\Admin\Post\PostController;
+use App\Http\Controllers\Admin\Report\UploadReportController;
 use App\Http\Controllers\Admin\SocialLinkController;
 use App\Http\Controllers\Admin\User\PermissionController;
 use App\Http\Controllers\Admin\User\RoleController;
@@ -147,14 +148,14 @@ Route::prefix('zup3r4dm')->middleware(['auth'])->group(function () {
         Route::delete('/{id}/destroy', [BankListController::class, 'destroy'])->name('admin.bank_list.destroy');
     });
 
-    // Routing untuk data list bank
+    // Routing untuk upload laporan
     Route::prefix('report')->group(function () {
-        Route::get('/', [ReportController::class, 'index'])->name('admin.report.view');
-        Route::get('/create', [ReportController::class, 'create'])->name('admin.report.create');
-        Route::post('/store', [ReportController::class, 'store'])->name('admin.report.store');
-        Route::get('/{id}/edit', [ReportController::class, 'edit'])->name('admin.report.edit');
-        Route::put('/{id}/update', [ReportController::class, 'update'])->name('admin.report.update');
-        Route::delete('/{id}/destroy', [ReportController::class, 'destroy'])->name('admin.report.destroy');
+        Route::get('/', [UploadReportController::class, 'index'])->name('admin.report.view');
+        Route::get('/create', [UploadReportController::class, 'create'])->name('admin.report.create');
+        Route::post('/store', [UploadReportController::class, 'store'])->name('admin.report.store');
+        Route::get('/{id}/edit', [UploadReportController::class, 'edit'])->name('admin.report.edit');
+        Route::put('/{id}/update', [UploadReportController::class, 'update'])->name('admin.report.update');
+        Route::delete('/{id}/destroy', [UploadReportController::class, 'destroy'])->name('admin.report.destroy');
     });
 
     // Routing untuk data setting landing page
@@ -184,6 +185,8 @@ Middleware: guest
 */
 Route::get('/', [HomeController::class, 'index'])->name('web.home');
 Route::get('/kalkulator-zakat', [CalculatorZakatController::class, 'index'])->name('calculator.index');
+Route::get('/laporan', [ReportController::class, 'index'])->name('report.index');
 Route::get('/berita', [FrontEndPostController::class, 'index'])->name('post.index');
+Route::get('/berita/kategori/{categorySlug}', [FrontEndPostController::class, 'showByCategory'])->name('post.show_category');
 Route::get('/{slug}', [FrontEndPageController::class, 'show'])->name('page.show');
 Route::get('/berita/{slug}', [FrontEndPostController::class, 'show'])->name('post.show');

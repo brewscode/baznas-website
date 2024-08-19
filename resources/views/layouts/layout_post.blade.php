@@ -46,7 +46,7 @@
                                 @if ($i == 1)
                                 <a href="<?= $link ?>" class="inactive">/ {{ ucwords(str_replace('-',' ',request()->segment($i)))}}</a>
                                 @else
-                                <a href="<?= $link ?>" class="inactive">{{ ucwords(str_replace('-',' ',request()->segment($i)))}}</a>
+                                <a href="<?= $link ?>" class="inactive">/ {{ ucwords(str_replace('-',' ',request()->segment($i)))}}</a>
                                 @endif
                                 @else
                                 <a class="active">/ {{ucwords(str_replace('-',' ',request()->segment($i)))}}</a>

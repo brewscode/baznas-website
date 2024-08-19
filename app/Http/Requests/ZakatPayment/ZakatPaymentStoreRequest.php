@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Admin\ZakatPayment;
+namespace App\Http\Requests\ZakatPayment;
 
 use Illuminate\Foundation\Http\FormRequest;
 

@@ -35,10 +35,10 @@
             <div class="w-full lg:w-1/4 lg:mx-auto flex flex-col gap-4 pt-4">
                 <h5 class="text-base lg:text-lg text-white font-semibold">Channel BAZNAS</h5>
                 <div class="flex flex-wrap items-center gap-4">
-                    <a href="#" class="inline-block text-hitambaznas bg-kuningbaznas1 hover:bg-kuningbaznas2 focus:ring-4 focus:ring-kuningbaznas2 font-normal rounded-lg text-xs lg:text-sm px-6 py-2.5 shadow-lg transition-all duration-500">BAZNAS Indonesia</a>
-                    <a href="#" class="inline-block text-hitambaznas bg-kuningbaznas1 hover:bg-kuningbaznas2 focus:ring-4 focus:ring-kuningbaznas2 font-normal rounded-lg text-xs lg:text-sm px-6 py-2.5 shadow-lg transition-all duration-500">PID BAZNAS</a>
-                    <a href="#" class="inline-block text-hitambaznas bg-kuningbaznas1 hover:bg-kuningbaznas2 focus:ring-4 focus:ring-kuningbaznas2 font-normal rounded-lg text-xs lg:text-sm px-6 py-2.5 shadow-lg transition-all duration-500">Pustaka BAZNAS</a>
-                    <a href="#" class="inline-block text-hitambaznas bg-kuningbaznas1 hover:bg-kuningbaznas2 focus:ring-4 focus:ring-kuningbaznas2 font-normal rounded-lg text-xs lg:text-sm px-6 py-2.5 shadow-lg transition-all duration-500">BAZNAS TV</a>
+                    <a href="https://baznas.go.id/" class="inline-block text-hitambaznas bg-kuningbaznas1 hover:bg-kuningbaznas2 focus:ring-4 focus:ring-kuningbaznas2 font-normal rounded-lg text-xs lg:text-sm px-6 py-2.5 shadow-lg transition-all duration-500">BAZNAS Indonesia</a>
+                    <a href="https://pid.baznas.go.id/" class="inline-block text-hitambaznas bg-kuningbaznas1 hover:bg-kuningbaznas2 focus:ring-4 focus:ring-kuningbaznas2 font-normal rounded-lg text-xs lg:text-sm px-6 py-2.5 shadow-lg transition-all duration-500">PID BAZNAS</a>
+                    <a href="http://pustaka.baznas.go.id/" class="inline-block text-hitambaznas bg-kuningbaznas1 hover:bg-kuningbaznas2 focus:ring-4 focus:ring-kuningbaznas2 font-normal rounded-lg text-xs lg:text-sm px-6 py-2.5 shadow-lg transition-all duration-500">Pustaka BAZNAS</a>
+                    <a href="https://www.youtube.com/channel/UCmY29I5na-P9Q108PY5By4w" class="inline-block text-hitambaznas bg-kuningbaznas1 hover:bg-kuningbaznas2 focus:ring-4 focus:ring-kuningbaznas2 font-normal rounded-lg text-xs lg:text-sm px-6 py-2.5 shadow-lg transition-all duration-500">BAZNAS TV</a>
                 </div>
             </div>
 
@@ -75,7 +75,7 @@
 
         <div class="w-full flex flex-row justify-between gap-6 px-4 sm:px-6 lg:px-8 pt-4 pb-4">
             <p class="text-white font-normal text-xs lg:text-sm">Copyright @ {{ now()->format('Y') }} BAZNAS Kab. Lampung Utara</p>
-            <p class="text-white font-normal text-xs lg:text-sm ml-auto text-right">Developed by KitaTeman.id</p>
+            <p class="text-white font-normal text-xs lg:text-sm ml-auto text-right">Developed by <a href="https://www.instagram.com/haidar_shalahuddin/">Haidar Shalahuddin</a></p>
         </div>
     </div>
 </div>
